@@ -35,7 +35,8 @@ function Drukuj({item}) {
               <p>Rozpatrzona : {item.Rozpatrzona ? <span style={{fontSize:'20px',color:'#00dd90ff',fontWeight:'bold'}}>TAK</span> : <span style={{color:'red'}}>'NIE'</span> }</p>
 
               <h2>Decyzja sprzedawcy</h2>
-              <input type="text" placeholder='sposób rozpatrzenia'></input>
+              <input type="text" placeholder='sposób rozpatrzenia' style={{width: '500px'}}></input>
+              <p>Osoba odpowiedzialna za rozpatrzenie reklamacji : Specjalista ds. Reklamacji i jakości R.Ćw**********</p>
 
               
             </div>
