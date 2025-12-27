@@ -34,8 +34,13 @@ function Drukuj({item}) {
               <p>Stan przedmiotu : {item.Wyglad}</p>
               <p>Rozpatrzona : {item.Rozpatrzona ? <span style={{fontSize:'20px',color:'#00dd90ff',fontWeight:'bold'}}>TAK</span> : <span style={{color:'red'}}>'NIE'</span> }</p>
 
-              <button onClick={handlePrint}>Druk</button>
+              <h2>Decyzja sprzedawcy</h2>
+              <input type="text" placeholder='sposób rozpatrzenia'></input>
+
+              
             </div>
+
+            <button onClick={handlePrint}>Druk</button>
 
             <div className='druk-podpis'>
               <p>Sporządził</p>
