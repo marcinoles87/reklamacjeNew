@@ -27,6 +27,7 @@ function App() {
   const [zadanie, setZadanie] = useState('')
   const [wszystkieDaneBazy , setDane] = useState([])
   const [rozpatrzona , setRozpatrzona] = useState(false)
+  const [dataRozpatrzenia , setDzienRozpatrzenia] = useState('')
 
   const [dodanaReklamacja , setDodana] = useState(false)
 
@@ -93,7 +94,15 @@ function App() {
   const rok = dataDzis.getFullYear();
   const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
 
-  const dataRozpatrzenia = `${dzien+14}-${miesiac}-${rok}`
+
+  if(dzien+14>31){
+    setDzienRozpatrzenia( `${dzien+14}-${miesiac+1}-${rok}` )
+  }else{
+
+
+    setDzienRozpatrzenia(`${dzien+14}-${miesiac}-${rok}`)
+
+  }
 
   if(emailZglaszajacego !=='' && tel !=='' && kod !==''
   ){
