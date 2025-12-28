@@ -95,14 +95,15 @@ function App() {
   const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
 
 
-  if(dzien+14>31){
-    setDzienRozpatrzenia( `${dzien+14}-${miesiac+1}-${rok}` )
+
+
+  if(dzien+14>31 && miesiac <= 12){
+    setDzienRozpatrzenia( `${dzien-14}-${miesiac-miesiac+1}-${rok}` )
   }else{
-
-
     setDzienRozpatrzenia(`${dzien+14}-${miesiac}-${rok}`)
-
   }
+
+  console.log(dataRozpatrzenia)
 
   if(emailZglaszajacego !=='' && tel !=='' && kod !==''
   ){
