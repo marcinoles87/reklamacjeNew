@@ -40,7 +40,7 @@ function App() {
 
     console.log('pierwszy effect')
 
-    axios.get('http://localhost:8081')
+    axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
       console.log(res.data)
       
@@ -61,7 +61,7 @@ function App() {
   const handleShow = () => {
 
   
-     axios.get('http://localhost:8081')
+     axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
       console.log(res.data)
             setDane(res.data)
