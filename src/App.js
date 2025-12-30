@@ -155,8 +155,7 @@ function App() {
 
         axios.get('https://reklamacje-puyw.onrender.com')
 =======
-        axios.get('https://reklamacje-ol74.onrender.com')
->>>>>>> e2837d0 (update)
+      
     .then( res => {
       console.log(res.data)
             setDane(res.data)
