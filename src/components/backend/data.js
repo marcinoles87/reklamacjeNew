@@ -8,20 +8,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-require('dotenv').config();
-
-const apiKey = process.env.API_KEY;
-
 
 const db = mysql.createConnection({
     host: "s31.cyber-folks.pl",
     user: "v55582726",
-    password: apiKey ,
+    password: "megapunkt500" ,
     database : "v55582726_viptour"
 })
-
-
-console.log(apiKey)
 
 
 app.post('/reklamacje' , (req,res) => {
