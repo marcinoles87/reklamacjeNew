@@ -33,6 +33,7 @@ function App() {
 
   const [filter , setFilter] = useState('');
   const [elementDruku , setElementDruku] = useState([])
+  const [load , setLoad] = useState('')
 
   
 
@@ -103,7 +104,6 @@ function App() {
   if(emailZglaszajacego !=='' && tel !=='' && kod !==''
   ){
 
-    document.querySelector('input').classList.toggle('red')
 
      axios.post('https://reklamacje-ol74.onrender.com/reklamacje' , 
         {
@@ -134,7 +134,6 @@ function App() {
     .catch( err => console.log(err)
     )
 
-
          alert(`
       Twoje zgłoszenie reklamacyjne zostało wysłane ! mamy 14 dni na rozpatrzenie , prosimy o cierpliwość .
       Filia : ${filia}
@@ -152,21 +151,12 @@ function App() {
     alert('uzupełnij pole EMAIL / TELEFON / KOD PRODUKTU...')
   }
 
-   
-
-  
-
 
 }
 
   const handleDelete = async (item) =>{
 
     axios.delete(`https://reklamacje-ol74.onrender.com/delete/${item}`)
-    
-    // setDane(wszystkieDaneBazy.filter( (val) =>{
-    //   return item !== val.Nazwa
-    // }))
-
     axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
       setDane(res.data)
