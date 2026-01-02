@@ -208,6 +208,8 @@ function App() {
               <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
               <button onClick={handleShow}>Pokaż zgłoszenia</button>
 
+              {load ? '' : <span class="loader"> Loading Database...Please wait a few second </span> }
+
               <div className='wszystkie-reklamacje-container'>
                 <div className='filter-container'>
                   <label>Filia

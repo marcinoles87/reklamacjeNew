@@ -280,6 +280,23 @@ textarea{
   
 }
 
+.loader {
+   
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 10s linear infinite;
+    }
+
+    @keyframes rotation {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(500px);
+    }
+    } 
+
 
 
 
