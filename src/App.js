@@ -40,12 +40,11 @@ function App() {
   useEffect( () => {
 
     console.log('pierwszy effect')
-
-   
-
     axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
       console.log(res.data)
+      setDane(res.data)
+      
       
     })
     .catch( err => console.log(err)
@@ -63,8 +62,12 @@ function App() {
 
   const handleShow = () => {
 
-  
-     axios.get('https://reklamacje-ol74.onrender.com')
+    console.log(wszystkieDaneBazy.length)
+
+    if(wszystkieDaneBazy.length === 0){
+      setLoad(false)
+    }else(
+         axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
       console.log(res.data)
             setDane(res.data)
@@ -73,8 +76,7 @@ function App() {
     .catch( err => console.log(err)
     )
 
-  
-    
+    )
   
   }
 

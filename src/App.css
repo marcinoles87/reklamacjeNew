@@ -282,10 +282,16 @@ textarea{
 
 .loader {
    
-    border-radius: 50%;
     display: inline-block;
     box-sizing: border-box;
     animation: rotation 10s linear infinite;
+        /* position: fixed;
+    background: #000000b0;
+    width: 50%;
+    height: 100vh;
+    color: white;
+    text-align: center;
+    font-size: 50px; */
     }
 
     @keyframes rotation {
