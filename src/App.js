@@ -33,13 +33,15 @@ function App() {
 
   const [filter , setFilter] = useState('');
   const [elementDruku , setElementDruku] = useState([])
-  const [load , setLoad] = useState('')
+  const [load , setLoad] = useState(false)
 
   
 
   useEffect( () => {
 
     console.log('pierwszy effect')
+
+   
 
     axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
@@ -66,9 +68,13 @@ function App() {
     .then( res => {
       console.log(res.data)
             setDane(res.data)
+            setLoad(true)
     })
     .catch( err => console.log(err)
     )
+
+  
+    
   
   }
 
@@ -208,7 +214,7 @@ function App() {
               <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
               <button onClick={handleShow}>Pokaż zgłoszenia</button>
 
-              {load ? '' : <span class="loader"> Loading Database...Please wait a few second </span> }
+              {load ? '' :<span className="loader"> Loading Database...Please wait a few second </span>  }
 
               <div className='wszystkie-reklamacje-container'>
                 <div className='filter-container'>
