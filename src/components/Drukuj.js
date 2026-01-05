@@ -11,10 +11,10 @@ function Drukuj({item}) {
           
             <div>
               <h2>Dane firmy</h2>
-              <p>Filia : <span style={{fontStyle:'italic'}}>{item.Filia}</span> </p>
-              <p>Data sporządzenia reklamacji :<span style={{fontStyle:'italic'}}>{item.DataSporzadzenia}</span> </p>
-              <p>Należy rozpatrzyć do dnia : <span style={{fontStyle:'italic'}}>{item.DataRozpatrzenia}</span> </p>
-              <p>Sporządził : <span style={{fontStyle:'italic'}}>{item.Podpisał}</span> </p>
+              <p>Filia : <span>{item.Filia}</span> </p>
+              <p>Data sporządzenia reklamacji :<span>{item.DataSporzadzenia}</span> </p>
+              <p>Należy rozpatrzyć do dnia : <span>{item.DataRozpatrzenia}</span> </p>
+              <p>Sporządził : <span>{item.Podpisał}</span> </p>
             </div>
 
             <div>

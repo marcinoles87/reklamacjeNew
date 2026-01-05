@@ -43,7 +43,7 @@ function App() {
     axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
       console.log(res.data)
-      // setDane(res.data)
+      setDane(res.data)
       setLoad(true)
       
       
