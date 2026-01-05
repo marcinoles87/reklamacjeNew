@@ -43,7 +43,8 @@ function App() {
     axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
       console.log(res.data)
-      setDane(res.data)
+      // setDane(res.data)
+      setLoad(true)
       
       
     })
@@ -216,7 +217,7 @@ function App() {
               <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
               <button onClick={handleShow}>Pokaż zgłoszenia</button>
 
-              {load ? '' :<span className="loader"> Loading Database...Please wait a few second </span>  }
+              {load ? '' :<span className="loader"><span className='loader-circle'></span> Loading Database...Please wait a few second </span>  }
 
               <div className='wszystkie-reklamacje-container'>
                 <div className='filter-container'>

@@ -294,6 +294,26 @@ textarea{
     font-size: 50px; */
     }
 
+    .loader-circle {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #53ea5b;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotationCircle 1s linear infinite;
+    }
+
+    @keyframes rotationCircle {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+    } 
+
     @keyframes rotation {
     0% {
         transform: translateX(0);
