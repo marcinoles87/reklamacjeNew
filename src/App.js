@@ -45,8 +45,6 @@ function App() {
       console.log(res.data)
       setDane(res.data)
       setLoad(true)
-      
-      
     })
     .catch( err => console.log(err)
     )
