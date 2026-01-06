@@ -102,6 +102,8 @@ function App() {
   const rok = dataDzis.getFullYear();
   const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
 
+  console.log(miesiac)
+
   if(dzien+14>31 && miesiac <= 12){
     setDzienRozpatrzenia( `${dzien-14-3}-${miesiac-miesiac+1}-${rok}` )
   }else{
@@ -226,7 +228,9 @@ function App() {
                   <button onClick={handleFilter}>Znajdz</button>
                 </div>
 
-              <div className='all-item-container'>
+                {wszystkieDaneBazy.length !==0 ? 
+                
+                <div className='all-item-container'>
                     {wszystkieDaneBazy.map( (item,index) =>{
 
                 
@@ -275,6 +279,9 @@ function App() {
                   )
                 })}
                   </div>
+                : 'loading database...'}
+
+              
                 
               </div>
 
