@@ -27,7 +27,7 @@ function App() {
   const [zadanie, setZadanie] = useState('')
   const [wszystkieDaneBazy , setDane] = useState([])
   const [rozpatrzona , setRozpatrzona] = useState(false)
-  const [dataRozpatrzenia , setDzienRozpatrzenia] = useState('')
+  const [dataRozpatrzenia , setDzienRozpatrzenia] = useState('0')
 
   const [dodanaReklamacja , setDodana] = useState(false)
 
@@ -103,7 +103,7 @@ function App() {
   const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
 
   if(dzien+14>31 && miesiac <= 12){
-    setDzienRozpatrzenia( `${dzien-14}-${miesiac-miesiac+1}-${rok}` )
+    setDzienRozpatrzenia( `${dzien-14-3}-${miesiac-miesiac+1}-${rok}` )
   }else{
     setDzienRozpatrzenia(`${dzien+14}-${miesiac}-${rok}`)
   }
