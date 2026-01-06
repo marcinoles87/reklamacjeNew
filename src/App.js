@@ -279,7 +279,7 @@ function App() {
                   )
                 })}
                   </div>
-                : 'loading database...'}
+                : <span className='loader-circle'></span>}
 
               
                 
