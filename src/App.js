@@ -55,13 +55,21 @@ function App() {
   console.log(wszystkieDaneBazy)
   const wyselekcjonowaneDane = [...wszystkieDaneBazy];
   const nowa = wyselekcjonowaneDane.filter( item => item.Filia.includes(filter))
-  setDane(nowa)
+
+  if(nowa.length > 0){
+    setDane(nowa)
+  }else{
+    setDane(wszystkieDaneBazy)
+  }
+  
 
 }
 
   const handleShow = () => {
 
     console.log(wszystkieDaneBazy.length)
+
+
 
     if(wszystkieDaneBazy.length === 0){
       setLoad(false)
