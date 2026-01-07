@@ -98,6 +98,28 @@ background: linear-gradient(115deg, #ffffff, #dddddd);
 background: linear-gradient(115deg, #70f570, #49c628);
 }
 
+a{
+  display: block;
+  width: 150px;
+  margin: 10px;
+  border-radius: 20px;
+  padding: 15px;
+  text-decoration: none;
+  background-color: white;
+  color: black;
+  transition: 300ms ease;
+  border: 1px solid black;
+  text-align: center;
+    
+}
+
+a:hover{
+    transform: scale(1.1);
+  color:white;
+  background: #2a9b39;
+background: linear-gradient(115deg, #70f570, #49c628);
+}
+
 
 
 .sprawdzenie{
@@ -219,6 +241,7 @@ textarea{
 .filter-container input{
   border: 2px solid ;
   border-color: var(--inputs-border);
+  border-radius: 10px;
 }
 
 
