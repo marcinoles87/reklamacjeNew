@@ -114,10 +114,10 @@ a{
 }
 
 a:hover{
-    transform: scale(1.1);
+  transform: scale(1.1);
   color:white;
   background: #2a9b39;
-background: linear-gradient(115deg, #70f570, #49c628);
+  background: linear-gradient(115deg, #70f570, #49c628);
 }
 
 
