@@ -320,6 +320,7 @@ textarea{
     .loader-circle {
     width: 48px;
     height: 48px;
+    margin-left: 10px;
     border: 5px solid #53ea5b;
     border-bottom-color: transparent;
     border-radius: 50%;

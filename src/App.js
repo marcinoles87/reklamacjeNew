@@ -225,7 +225,6 @@ function App() {
               <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
               <button onClick={handleShow}>Pokaż zgłoszenia</button>
 
-              {load ? '' :<span className="loader"><span className='loader-circle'></span> Loading Database...Please wait a few second </span>  }
 
               <div className='wszystkie-reklamacje-container'>
                 <div className='filter-container'>
@@ -235,6 +234,9 @@ function App() {
 
                   <button onClick={handleFilter}>Znajdz</button>
                 </div>
+
+                {load ? '' :<span className="loader"><span className='loader-circle'></span> Loading Database...Please wait a few second </span>  }
+
 
                 {wszystkieDaneBazy.length !==0 ? 
                 
@@ -259,7 +261,7 @@ function App() {
                         <p>Produkt : <span style={{color:'#00dd90ff',fontWeight:'bold'}}>{item.Kod} / {item.Nazwa} </span></p>
                         <p>Data zakupu : <span style={{color:'#00dd90ff',fontWeight:'bold'}}>{item.Zakup} </span></p>
                         <p>Paragon {item.Paragon}</p>
-                        <p>Żądanie : <span style={{color:'rgba(0, 223, 134, 1)'}}>{item.Żadanie}</span> </p>
+                        <p>Żądanie : <span style={{color:'rgba(0, 223, 134, 1)' , fontWeight:'bold'}}>{item.Żadanie}</span> </p>
                         <p>Opis wady : {item.OpisReklamacji}</p>
                         <p>Stan przedmiotu : {item.Wyglad}</p>
                         <p>Rozpatrzona : {item.Rozpatrzona ? <span style={{fontSize:'20px',color:'#00dd90ff',fontWeight:'bold'}}>TAK</span> : <span style={{color:'red'}}>'NIE'</span> }</p>
