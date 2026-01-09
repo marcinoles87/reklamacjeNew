@@ -36,6 +36,23 @@ function App() {
   const [load , setLoad] = useState(false)
 
  
+  useEffect( () => {
+
+  const dataDzis = new Date(); 
+  const dzien = dataDzis.getDate();
+  const miesiac = dataDzis.getMonth()+1;
+  const rok = dataDzis.getFullYear();
+  const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
+
+  if(dzien+14>31 && miesiac <= 12){
+    setDzienRozpatrzenia(`${dzien-14-3}-${miesiac-miesiac+1}-${rok}` )
+  }else{
+    setDzienRozpatrzenia(`${dzien+14}-${miesiac}-${rok}`)
+  }
+
+  console.log(dataRozpatrzenia)
+
+  },[])
 
   useEffect( () => {
 
@@ -104,19 +121,21 @@ function App() {
 
   const handleUpdate = async () =>{
 
+   
   const dataDzis = new Date(); 
   const dzien = dataDzis.getDate();
   const miesiac = dataDzis.getMonth()+1;
   const rok = dataDzis.getFullYear();
   const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
 
-  console.log(miesiac)
 
   if(dzien+14>31 && miesiac <= 12){
     setDzienRozpatrzenia( `${dzien-14-3}-${miesiac-miesiac+1}-${rok}` )
   }else{
-    setDzienRozpatrzenia(`${dzien+14}-${miesiac}-${rok}`)
+    setDzienRozpatrzenia( `${dzien+14}-${miesiac}-${rok}`)
   }
+
+  console.log(dataRozpatrzenia)
 
   if(emailZglaszajacego !=='' && tel !=='' && kod !==''
   ){
