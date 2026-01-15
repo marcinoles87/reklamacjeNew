@@ -110,14 +110,16 @@ function App() {
     axios.get('https://reklamacje-ol74.onrender.com')
     .then(
       res => {
+
+        console.log(res)
         setDane(res.data)}
         
     ).catch(
       err =>  {
         console.log(err)}
     )
-
     
+
     
 
   }
