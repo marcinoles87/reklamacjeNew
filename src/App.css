@@ -49,7 +49,7 @@
   box-shadow: 5px 10px 20px 4px rgb(71, 70, 70);
   gap: 40px;
   transition: 0.5s ease;
-background: linear-gradient(115deg, #ffffff, #dddddd);
+background: linear-gradient(115deg, #ffffff, #f3e0e0);
 }
 
 .dane-container:hover{

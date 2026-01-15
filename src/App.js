@@ -254,7 +254,7 @@ function App() {
                   <button onClick={handleFilter}>Znajdz</button>
                 </div>
 
-                {load ? '' :<span className="loader"><span className='loader-circle'></span> Loading Database...Please wait a few second </span>  }
+                {load ? '' :<p><span className='loader-circle'></span>Loading database...</p>   }
 
 
                 {wszystkieDaneBazy.length !==0 ? 
