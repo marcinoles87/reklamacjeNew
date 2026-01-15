@@ -111,10 +111,13 @@ function App() {
     .then(
       res => {
         setDane(res.data)}
+        
     ).catch(
       err =>  {
         console.log(err)}
     )
+
+    
     
 
   }
