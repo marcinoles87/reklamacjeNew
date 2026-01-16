@@ -190,7 +190,17 @@ function App() {
 
   }else{
     alert('uzupełnij pole EMAIL / TELEFON / KOD PRODUKTU...')
-  }
+
+    const email = document.querySelector('input[type="email"]')
+    const number = document.querySelector('input[type="number"]')
+    const name = document.querySelector('.name')
+
+    email.classList.toggle('red-alert')
+    number.classList.toggle('red-alert')
+    name.classList.toggle('red-alert')
+
+    
+    }
 
 
 }
@@ -313,7 +323,7 @@ function App() {
                   )
                 })}
                   </div>
-                : <span className='loader-circle'></span>}
+                : ""}
 
               
                 

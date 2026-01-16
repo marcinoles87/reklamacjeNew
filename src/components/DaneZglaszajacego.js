@@ -4,9 +4,9 @@ function DaneZglaszajacego({setDaneZglaszajacego,setEmailZglaszajacego,setTelefo
   return (
     <div className='dane-firmy'>
       <h2>Aktualne dane kontaktowe klienta :</h2>
-      <p>Imie i nazwisko :<input type='text' placeholder='imie i nazwisko' onChange={ (e) => {setDaneZglaszajacego(e.target.value)}}></input></p>
+      <p>Imie i nazwisko :<input type='text' className='name' placeholder='imie i nazwisko' onChange={ (e) => {setDaneZglaszajacego(e.target.value)}}></input></p>
       <p>Email :<input type='email' placeholder='email' onChange={ (e) => {setEmailZglaszajacego(e.target.value)}}></input></p>
-      <p>Telefon : <input type='text' placeholder='telefon' onChange={ (e) => {setTelefon(e.target.value)}}></input></p>
+      <p>Telefon : <input type='number' placeholder='telefon' onChange={ (e) => {setTelefon(e.target.value)}}></input></p>
       <p>Żądanie :  
 
         <label> Wymiana na nowy
