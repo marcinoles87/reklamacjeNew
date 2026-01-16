@@ -84,10 +84,6 @@ function App() {
 
   const handleShow = () => {
 
-    console.log(wszystkieDaneBazy.length)
-
-
-
     if(wszystkieDaneBazy.length === 0){
       setLoad(false)
     }else(
@@ -118,6 +114,8 @@ function App() {
       err =>  {
         console.log(err)}
     )
+
+    alert('reklamacja została rozpatrzona')
     
 
     
