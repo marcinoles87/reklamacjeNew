@@ -101,11 +101,11 @@ function App() {
 
   const handleRozpatrzona = async (item) =>{
 
+    console.log(item)
     axios.put(`https://reklamacje-ol74.onrender.com/rozpatrzone/${item}`)
-      axios.get('https://reklamacje-ol74.onrender.com')
+    axios.get('https://reklamacje-ol74.onrender.com')
        .then( 
       res => {
-        console.log(res)
         setDane(res.data)}
         
     ).catch(
@@ -115,10 +115,8 @@ function App() {
 
     alert('reklamacja została rozpatrzona')
 
-    
+    window.location.reload();
 
-      
-    
   }
 
   const handleUpdate = async () =>{
@@ -214,7 +212,12 @@ function App() {
     })
     
     alert(`usunięto reklamacje`)
+
+    window.location.reload();
+
   }
+
+
 
   const handleZamknij = () =>{
     setDodana(false)
