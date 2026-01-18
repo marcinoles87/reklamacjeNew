@@ -188,11 +188,11 @@ function App() {
 
     const email = document.querySelector('input[type="email"]')
     const number = document.querySelector('input[type="number"]')
-    const name = document.querySelector('.name')
+    const kod = document.querySelector('.kod')
 
     email.classList.toggle('red-alert')
     number.classList.toggle('red-alert')
-    name.classList.toggle('red-alert')
+    kod.classList.toggle('red-alert')
 
     
     }
