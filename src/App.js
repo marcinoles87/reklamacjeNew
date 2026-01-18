@@ -50,11 +50,10 @@ function App() {
     setDzienRozpatrzenia(`${dzien+14}-${miesiac}-${rok}`)
   }
 
-  console.log(dataRozpatrzenia)
-
   },[])
 
   useEffect( () => {
+
 
     console.log('pierwszy effect')
     axios.get('https://reklamacje-ol74.onrender.com')
@@ -103,10 +102,9 @@ function App() {
   const handleRozpatrzona = async (item) =>{
 
     axios.put(`https://reklamacje-ol74.onrender.com/rozpatrzone/${item}`)
-    axios.get('https://reklamacje-ol74.onrender.com')
-    .then(
+      axios.get('https://reklamacje-ol74.onrender.com')
+       .then( 
       res => {
-
         console.log(res)
         setDane(res.data)}
         
@@ -116,10 +114,11 @@ function App() {
     )
 
     alert('reklamacja została rozpatrzona')
-    
 
     
 
+      
+    
   }
 
   const handleUpdate = async () =>{
