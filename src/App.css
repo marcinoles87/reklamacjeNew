@@ -307,8 +307,17 @@ textarea{
 .loader {
    
     display: inline-block;
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+     top:50%;
+      left:50%;
+      transform: translate(-50%,-50%);
     box-sizing: border-box;
-    animation: rotation 10s linear infinite;
+    background-color: #02002484;
+    color: white;
+    font-size: 100px;
+    
         /* position: fixed;
     background: #000000b0;
     width: 50%;
@@ -316,6 +325,15 @@ textarea{
     color: white;
     text-align: center;
     font-size: 50px; */
+    }
+
+    .loader p{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform: translate(-50%,-50%);
+
+
     }
 
     .loader-circle {
