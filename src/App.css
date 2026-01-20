@@ -348,6 +348,10 @@ textarea{
     animation: rotationCircle 1s linear infinite;
     }
 
+    .loader-info{
+      font-size: 15px;
+    }
+
     @keyframes rotationCircle {
     0% {
         transform: rotate(0deg);
@@ -365,6 +369,17 @@ textarea{
         transform: translateX(500px);
     }
     } 
+
+@media only screen and (max-width: 600px){
+
+  .loader{
+    font-size: 30px;
+  }
+
+  .loader-info{
+    top:59%;
+  }
+}
 
 
 

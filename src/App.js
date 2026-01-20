@@ -60,7 +60,7 @@ function App() {
     .then( res => {
       console.log(res.data)
       setDane(res.data)
-      setLoad(true)
+      setLoad(false)
     })
     .catch( err => console.log(err)
     )
@@ -269,7 +269,12 @@ function App() {
                   <button onClick={handleFilter}>Znajdz</button>
                 </div>
 
-                {load ? '' :<div className='loader'><p><span className='loader-circle'></span>Loading database...</p></div>   }
+                {load ? '' :
+                
+                <div className='loader'>
+                  <p><span className='loader-circle'></span>Loading database...</p>
+                  <p className='loader-info'>please wait a few second</p>
+                  </div>   }
 
                 {wszystkieDaneBazy.length !==0 ? 
                 
