@@ -372,6 +372,30 @@ textarea{
 
 @media only screen and (max-width: 600px){
 
+  h2{
+    font-size: 17px;
+  }
+
+  p{
+    font-size: 15px;
+  }
+
+  .dane-buttons{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .dane-img{
+    width: 100px;
+    height: 100px;
+  }
+
+  .rozpatrzona h3{
+    font-size: 15px;
+  }
+
   .loader{
     font-size: 30px;
   }
