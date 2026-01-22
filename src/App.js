@@ -45,7 +45,7 @@ function App() {
   const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
 
   if(dzien+14>31 && miesiac <= 12){
-    setDzienRozpatrzenia(`${dzien-14-3}-${miesiac-miesiac+1}-${rok}` )
+    setDzienRozpatrzenia(`${dzien-14-3}-${miesiac+1}-${rok}` )
   }else{
     setDzienRozpatrzenia(`${dzien+14}-${miesiac}-${rok}`)
   }
@@ -60,7 +60,7 @@ function App() {
     .then( res => {
       console.log(res.data)
       setDane(res.data)
-      setLoad(false)
+      setLoad(true)
     })
     .catch( err => console.log(err)
     )
