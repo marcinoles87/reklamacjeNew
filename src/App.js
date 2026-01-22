@@ -60,7 +60,7 @@ function App() {
     .then( res => {
       console.log(res.data)
       setDane(res.data)
-      setLoad(true)
+      setLoad(false)
     })
     .catch( err => console.log(err)
     )

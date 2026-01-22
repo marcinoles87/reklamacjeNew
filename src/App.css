@@ -398,10 +398,17 @@ textarea{
 
   .loader{
     font-size: 30px;
+    width: 100vw;
+    text-align: center;
+  }
+
+  .loader p{
+    top:45%;
   }
 
   .loader-info{
-    top:59%;
+    top:56%;
+    font-size: 10px;
   }
 }
 
