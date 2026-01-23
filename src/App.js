@@ -60,7 +60,7 @@ function App() {
     .then( res => {
       console.log(res.data)
       setDane(res.data)
-      setLoad(false)
+      setLoad(true)
     })
     .catch( err => console.log(err)
     )
@@ -137,8 +137,7 @@ function App() {
 
   console.log(dataRozpatrzenia)
 
-  if(emailZglaszajacego !=='' && tel !=='' && kod !==''
-  ){
+  if(emailZglaszajacego !=='' && tel !=='' && kod !=='' ){
 
 
      axios.post('https://reklamacje-ol74.onrender.com/reklamacje' , 
@@ -256,8 +255,8 @@ function App() {
                 : ''}
                 
                 
-              <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
-              <button onClick={handleShow}>Pokaż zgłoszenia</button>
+              <button onClick={handleUpdate} >Dodaj zgłoszenie</button>
+              <button onClick={handleShow} >Pokaż zgłoszenia</button>
 
 
               <div className='wszystkie-reklamacje-container'>
@@ -309,11 +308,9 @@ function App() {
                         <p>Opis wady : {item.OpisReklamacji}</p>
                         <p>Stan przedmiotu : {item.Wyglad}</p>
                         <p>Rozpatrzona : {item.Rozpatrzona ? <span style={{fontSize:'20px',color:'#00dd90ff',fontWeight:'bold'}}>TAK</span> : <span style={{color:'red'}}>'NIE'</span> }</p>
-
                       </div>
 
                       <div className='dane-filia'>
-                        {/* <p>Filia : <span style={{color:'#00dd90ff',fontWeight:'bold',fontSize:'20px'}}>{item.Filia}</span></p> */}
                         <p>Data sporządzenia reklamacji: {item.DataSporzadzenia}</p>
                         <p>Należy rozpatrzyć do dnia : <span style={{color:'red'}}>{item.DataRozpatrzenia}</span> </p>
                         <p>Przyjął : {item.Podpisał}</p>
