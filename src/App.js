@@ -60,7 +60,7 @@ function App() {
     .then( res => {
       console.log(res.data)
       setDane(res.data)
-      setLoad(true)
+      setLoad(false)
     })
     .catch( err => console.log(err)
     )
@@ -272,9 +272,15 @@ function App() {
                 {load ? '' :
                 
                 <div className='loader'>
-                  <p><span className='loader-circle'></span>Loading database...</p>
-                  <p className='loader-info' style={{top:'59%'}}>please wait a few second</p>
-                  </div>   }
+
+                  <div className='loader-items'>
+                      <span className='loader-circle'></span>
+                      <h5>Loading database...</h5>
+                      <p className='loader-info' style={{top:'59%'}}>please wait a few second</p>
+                  </div>  
+
+                  </div>
+                   }
 
                 {wszystkieDaneBazy.length !==0 ? 
                 
