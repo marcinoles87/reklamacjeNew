@@ -14,7 +14,7 @@ function DaneFirmy ({filia,setFilia,paragon,sprzedawca,setSprzedawca}) {
         <h2>Dane firmy / punktu : </h2>
         <p>Sklep / filia : <input type="text" onChange={ (e) => setFilia(e.target.value)}></input></p>
         <p>Sporządził : <input type="text" onChange={ (e) =>setSprzedawca(e.target.value)}></input></p>
-        <p>Wniosek sporządzono dnia : {dataZgloszenia}</p>
+        <p>Sporządzono dnia : {dataZgloszenia}</p>
 
     </div>
   )

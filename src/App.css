@@ -372,6 +372,7 @@ textarea{
 @media only screen and (max-width: 1150px){
 
 
+
 }
 
 
@@ -382,7 +383,11 @@ textarea{
   }
 
   p{
-    font-size: 15px;
+    font-size: 12px;
+  }
+
+  .dane-firmy p{
+    padding-left: 10px;
   }
 
   .dane-buttons{
