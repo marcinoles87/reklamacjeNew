@@ -8,12 +8,18 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+const apiURL = process.env.REACT_APP_API_URL
+const apiUSER = process.env.REACT_APP_API_USER
+const apiPASSWORD = process.env.REACT_APP_PASSWORD
+const apiDATABASE = process.env.REACT_APP_API_DATANASE
+
+
 
 const db = mysql.createConnection({
-    host: "s31.cyber-folks.pl",
-    user: "v55582726",
-    password: "megapunkt500",
-    database : "v55582726_viptour",
+    host: apiURL,
+    user: apiUSER,
+    password: apiPASSWORD,
+    database : apiDATABASE,
 })
 
 

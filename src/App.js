@@ -35,6 +35,8 @@ function App() {
   const [elementDruku , setElementDruku] = useState([])
   const [load , setLoad] = useState(false)
 
+  const apiURL = process.env.REACT_APP_API_UR
+console.log(apiURL)
  
   useEffect( () => {
 
