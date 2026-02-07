@@ -216,7 +216,7 @@ function App() {
               <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
               <button onClick={handleShow}>Pokaż zgłoszenia</button>
               
-              {wszystkieDaneBazy ? 
+              {wszystkieDaneBazy ? '' :
               <div className='loader'>
                 <div className='loader-items'>
                     <div className='loader-circle'></div>
@@ -228,8 +228,8 @@ function App() {
                 </div>
                
               </div>
-              :''
-    }
+             }
+    
 
               <div className='wszystkie-reklamacje-container'>
                 <div className='filter-container'>
