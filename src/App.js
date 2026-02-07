@@ -215,15 +215,21 @@ function App() {
                 
               <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
               <button onClick={handleShow}>Pokaż zgłoszenia</button>
-
+              
+              {wszystkieDaneBazy ? 
               <div className='loader'>
                 <div className='loader-items'>
-                    <p className='loader-circle'></p>
-                    <h1>LOADING DATABASE</h1>
+                    <div className='loader-circle'></div>
+                    <div className='loader-info'>
+                      <h1>LOADING DATABASE</h1>
                     <p>Please wait a few second...</p>
+                    </div>
+                    
                 </div>
                
               </div>
+              :''
+    }
 
               <div className='wszystkie-reklamacje-container'>
                 <div className='filter-container'>

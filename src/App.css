@@ -272,6 +272,27 @@ textarea{
   background-color: rgba(0, 0, 0, 0.301);
 }
 
+.loader-items{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top:50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color:white;
+}
+
+.loader-circle{
+  width: 150px;
+  height: 150px;
+  border: 10px solid rgba(0, 0, 0, 0.685);
+  border-top: 10px solid rgb(1, 227, 65);
+  border-radius: 50%;
+  margin: 10px;
+  animation: spin 3s linear infinite;
+}
+
 @keyframes myAnimation {
 
   0%{
@@ -282,6 +303,11 @@ textarea{
     transform: translateX(0px);
   }
   
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 
