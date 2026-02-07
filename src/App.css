@@ -265,6 +265,13 @@ textarea{
   border: 2px solid red;
 }
 
+.loader{
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.301);
+}
+
 @keyframes myAnimation {
 
   0%{

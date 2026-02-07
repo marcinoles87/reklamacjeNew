@@ -34,7 +34,6 @@ function App() {
   const [elementDruku , setElementDruku] = useState([])
 
 
- console.log(process.env.REACT_APP_API_HOST)
 
 
   useEffect( () => {
@@ -216,6 +215,15 @@ function App() {
                 
               <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
               <button onClick={handleShow}>Pokaż zgłoszenia</button>
+
+              <div className='loader'>
+                <div className='loader-items'>
+                    <p className='loader-circle'></p>
+                    <h1>LOADING DATABASE</h1>
+                    <p>Please wait a few second...</p>
+                </div>
+               
+              </div>
 
               <div className='wszystkie-reklamacje-container'>
                 <div className='filter-container'>
