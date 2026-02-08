@@ -28,6 +28,8 @@ function App() {
   const [wszystkieDaneBazy , setDane] = useState([])
   const [rozpatrzona , setRozpatrzona] = useState(false)
 
+  const [loader,setLoader] = useState(false)
+
   const [dodanaReklamacja , setDodana] = useState(false)
 
   const [filter , setFilter] = useState('');
@@ -43,6 +45,14 @@ function App() {
     axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
       console.log(res.data)
+      console.log(res.status)
+
+      
+            if(res.status ==='200'){
+              setLoader(true)
+            }else{
+              setLoader(false)
+            }
       
     })
     .catch( err => console.log(err)
@@ -65,6 +75,7 @@ function App() {
     .then( res => {
       console.log(res.data)
             setDane(res.data)
+
     })
     .catch( err => console.log(err)
     )
@@ -150,11 +161,6 @@ function App() {
     alert('uzupełnij pole EMAIL / TELEFON / KOD PRODUKTU...')
   }
 
-   
-
-  
-
-
 }
 
   const handleDelete = async (item) =>{
@@ -216,7 +222,7 @@ function App() {
               <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
               <button onClick={handleShow}>Pokaż zgłoszenia</button>
               
-              {wszystkieDaneBazy ? '' :
+              {loader ? 
               <div className='loader'>
                 <div className='loader-items'>
                     <div className='loader-circle'></div>
@@ -228,6 +234,8 @@ function App() {
                 </div>
                
               </div>
+
+              : ''
              }
     
 
