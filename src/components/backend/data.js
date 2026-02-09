@@ -1,24 +1,22 @@
 const express = require('express');
 const mysql = require('mysql');
 const cors = require('cors');
-const e = require('cors');
-
 const app = express();
+
 
 app.use(cors());
 app.use(express.json());
 
 
 
-const db = mysql.createConnection({
-    host: process.env.REACT_APP_API_HOST,
-    user: process.env.REACT_APP_API_USER,
-    password: process.env.REACT_APP_API_PASSWORD,
-    database : process.env.REACT_APP_API_DATABASE,
-})
-
-
-
+const db = mysql.createConnection(
+{
+    host: 's31.cyber-folks.pl',
+    user: 'v55582726',
+    password: 'megapunkt500',
+    database : 'v55582726_viptour',
+}
+)
 
 app.post('/reklamacje' , (req,res) => {
 
@@ -94,6 +92,7 @@ app.put('/rozpatrzone/:item' , (req,res) =>{
 app.get( '/' , (req,res) =>{
 
     console.log('pobrano')
+    console.log(req.body)
 
     const sql = 'SELECT* from wydarzenia'
 
@@ -103,6 +102,6 @@ app.get( '/' , (req,res) =>{
 })
 
 
-app.listen('https://reklamacje-ol74.onrender.com', () =>{
-    console.log('nasluchuje')
+app.listen(8081, () =>{
+    console.log('nasluchuje na porcie 8081')
 })
