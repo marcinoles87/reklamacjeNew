@@ -44,15 +44,16 @@ function App() {
 
     axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
-      console.log(res.data)
+      console.log(res.status)
+      console.log(loader)
         setDane(res.data)
 
       
-            if(res.status ==='200'){
-              setLoader(true)
-            }else{
-              setLoader(false)
-            }
+            // if(res.status ==='200'){
+            //   setLoader(false)
+            // }else{
+            //   setLoader(true)
+            // }
       
     })
     .catch( err => console.log(err)
