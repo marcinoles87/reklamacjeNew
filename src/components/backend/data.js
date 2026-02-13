@@ -9,7 +9,6 @@ require("dotenv").config();
 app.use(cors());
 app.use(express.json());
 
-const dv = process.env.REACT_APP_API_DATABASE 
 
 const db = mysql.createConnection(
 {
@@ -20,7 +19,6 @@ const db = mysql.createConnection(
 }
 )
 
-console.log(dv)
 
 app.post('/reklamacje' , (req,res) => {
 
@@ -107,6 +105,6 @@ app.get( '/' , (req,res) =>{
 
 
 
-app.listen(8081, () =>{
+app.listen('https://reklamacje-ol74.onrender.com', () =>{
     console.log('nasluchuje na porcie 8081')
 })

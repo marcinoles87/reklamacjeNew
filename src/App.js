@@ -28,7 +28,7 @@ function App() {
   const [wszystkieDaneBazy , setDane] = useState([])
   const [rozpatrzona , setRozpatrzona] = useState(false)
 
-  const [loader,setLoader] = useState(true)
+  const [loader,setLoader] = useState(false)
 
   const [dodanaReklamacja , setDodana] = useState(false)
 
@@ -41,6 +41,7 @@ function App() {
   useEffect( () => {
 
     console.log('pierwszy effect')
+    
 
     axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
@@ -48,13 +49,6 @@ function App() {
       console.log(loader)
         setDane(res.data)
 
-      
-            // if(res.status ==='200'){
-            //   setLoader(false)
-            // }else{
-            //   setLoader(true)
-            // }
-      
     })
     .catch( err => console.log(err)
     )
@@ -238,7 +232,7 @@ function App() {
 
 
                   {loader ? 
-              <div className='loader'>
+                <div className='loader'>
                 <div className='loader-items'>
                     <div className='loader-circle'></div>
                     <div className='loader-info'>
@@ -250,11 +244,15 @@ function App() {
                
               </div>
 
-              : 
+              :  ''
+                  }
 
                <div className='all-item-container'>
-              
-                    {wszystkieDaneBazy.map( (item,index) =>{
+
+                {wszystkieDaneBazy.length > 0 ?
+
+                <>
+                 {wszystkieDaneBazy.map( (item,index) =>{
 
                 
                   return(
@@ -301,8 +299,16 @@ function App() {
                     </div>
                   )
                 })}
+
+                </>
+
+                : ' brak bazy danych'
+                
+                }
+              
+                   
                   </div>
-             }
+             
 
              
                 
