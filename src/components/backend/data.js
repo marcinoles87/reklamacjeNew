@@ -2,21 +2,25 @@ const express = require('express');
 const mysql = require('mysql');
 const cors = require('cors');
 const app = express();
+require("dotenv").config();
+
 
 
 app.use(cors());
 app.use(express.json());
 
-
+const dv = process.env.REACT_APP_API_DATABASE 
 
 const db = mysql.createConnection(
 {
-    host: 's31.cyber-folks.pl',
-    user: 'v55582726',
-    password: 'megapunkt500',
-    database : 'v55582726_viptour',
+    host: process.env.REACT_APP_API_HOST,
+    user: process.env.REACT_APP_API_USER,
+    password: process.env.REACT_APP_API_PASSWORD,
+    database : process.env.REACT_APP_API_DATABASE,
 }
 )
+
+console.log(dv)
 
 app.post('/reklamacje' , (req,res) => {
 
@@ -100,6 +104,7 @@ app.get( '/' , (req,res) =>{
         console.log(res.json(data))
     })
 })
+
 
 
 app.listen(8081, () =>{

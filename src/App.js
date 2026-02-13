@@ -28,7 +28,7 @@ function App() {
   const [wszystkieDaneBazy , setDane] = useState([])
   const [rozpatrzona , setRozpatrzona] = useState(false)
 
-  const [loader,setLoader] = useState(false)
+  const [loader,setLoader] = useState(true)
 
   const [dodanaReklamacja , setDodana] = useState(false)
 
@@ -200,6 +200,7 @@ function App() {
     <>
     <div className='dane'>
       <img src={logo} alt=""></img>
+      <p>Sekret : {process.env.REACT_APP_API_HOST}</p>
       <h3>FORMULARZ REKLMACYJNY</h3>
       <p>Prosimy o wypełnienie wszystkich wymaganych pól. </p>
       <p>Produkt powinien być względnie wyczyszczony , bez resztek jedzenia / napojów .</p>
@@ -223,7 +224,20 @@ function App() {
               <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
               <button onClick={handleShow}>Pokaż zgłoszenia</button>
               
-              {loader ? 
+            
+    
+
+              <div className='wszystkie-reklamacje-container'>
+                <div className='filter-container'>
+                  <label>Filia
+                    <input onChange={ (e) => setFilter(e.target.value)}></input>
+                  </label>
+
+                  <button onClick={handleFilter}>Znajdz</button>
+                </div>
+
+
+                  {loader ? 
               <div className='loader'>
                 <div className='loader-items'>
                     <div className='loader-circle'></div>
@@ -236,20 +250,9 @@ function App() {
                
               </div>
 
-              : ''
-             }
-    
+              : 
 
-              <div className='wszystkie-reklamacje-container'>
-                <div className='filter-container'>
-                  <label>Filia
-                    <input onChange={ (e) => setFilter(e.target.value)}></input>
-                  </label>
-
-                  <button onClick={handleFilter}>Znajdz</button>
-                </div>
-
-              <div className='all-item-container'>
+               <div className='all-item-container'>
               
                     {wszystkieDaneBazy.map( (item,index) =>{
 
@@ -299,6 +302,9 @@ function App() {
                   )
                 })}
                   </div>
+             }
+
+             
                 
               </div>
 
