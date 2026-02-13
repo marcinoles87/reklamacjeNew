@@ -200,7 +200,6 @@ function App() {
     <>
     <div className='dane'>
       <img src={logo} alt=""></img>
-      <p>Sekret : {process.env.REACT_APP_API_HOST}</p>
       <h3>FORMULARZ REKLMACYJNY</h3>
       <p>Prosimy o wypełnienie wszystkich wymaganych pól. </p>
       <p>Produkt powinien być względnie wyczyszczony , bez resztek jedzenia / napojów .</p>
