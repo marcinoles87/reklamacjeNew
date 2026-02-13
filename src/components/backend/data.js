@@ -106,5 +106,5 @@ app.get( '/' , (req,res) =>{
 
 
 app.listen('https://reklamacje-ol74.onrender.com', () =>{
-    console.log('nasluchuje na porcie 8081')
+    console.log('nasluchuje na porcie render')
 })
