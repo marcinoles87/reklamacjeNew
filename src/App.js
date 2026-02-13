@@ -43,11 +43,15 @@ function App() {
     console.log('pierwszy effect')
     
 
-    axios.get('https://reklamacje-ol74.onrender.com')
+    axios.get('http://localhost:8081')
     .then( res => {
       console.log(res.status)
-      console.log(loader)
+      console.log(res.data)
         setDane(res.data)
+        console.log(wszystkieDaneBazy)
+        
+        
+       
 
     })
     .catch( err => console.log(err)
@@ -128,7 +132,7 @@ function App() {
         .then( () =>{
         setDodana(true)
 
-        axios.get('https://reklamacje-ol74.onrender.com')
+        axios.get('http://localhost:8081')
     .then( res => {
       console.log(res.data)
             setDane(res.data)
@@ -168,7 +172,7 @@ function App() {
     //   return item !== val.Nazwa
     // }))
 
-    axios.get('https://reklamacje-ol74.onrender.com')
+    axios.get('http://localhost:8081/')
     .then( res => {
       setDane(res.data)
     })
@@ -232,8 +236,13 @@ function App() {
                   <button onClick={handleFilter}>Znajdz</button>
                 </div>
 
+                
+
+
 
                   {loader ? 
+
+                  
                 <div className='loader'>
                 <div className='loader-items'>
                     <div className='loader-circle'></div>
@@ -245,6 +254,7 @@ function App() {
                 </div>
                
               </div>
+                
 
               :  ''
                   }
