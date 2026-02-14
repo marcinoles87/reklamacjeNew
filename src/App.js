@@ -43,10 +43,9 @@ function App() {
     console.log('pierwszy effect')
     
 
-    axios.get('http://localhost:8081')
+    axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
-      console.log(res.status)
-      console.log(res.data)
+      
         setDane(res.data)
         console.log(wszystkieDaneBazy)
         
@@ -83,7 +82,7 @@ function App() {
 
   const handleRozpatrzona = async (item) =>{
 
-    axios.put(`http://localhost:8081/rozpatrzone/${item}`)
+    axios.put(`https://reklamacje-ol74.onrender.com/rozpatrzone/${item}`)
     axios.get('https://reklamacje-ol74.onrender.com')
     .then(
       res => {
@@ -111,7 +110,7 @@ function App() {
 
     document.querySelector('input').classList.toggle('red')
 
-  axios.post('http://localhost:8081/reklamacje' , 
+  axios.post('https://reklamacje-ol74.onrender.com/reklamacje' , 
         {
         Filia : filia ,
         Podpisał : sprzedawca ,
@@ -132,7 +131,7 @@ function App() {
         .then( () =>{
         setDodana(true)
 
-        axios.get('http://localhost:8081')
+        axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
       console.log(res.data)
             setDane(res.data)
@@ -166,13 +165,13 @@ function App() {
 
     console.log(item)
 
-    axios.delete(`http://localhost:8081/delete/${item}`)
+    axios.delete(`https://reklamacje-ol74.onrender.com/delete/${item}`)
     
     // setDane(wszystkieDaneBazy.filter( (val) =>{
     //   return item !== val.Nazwa
     // }))
 
-    axios.get('http://localhost:8081/')
+    axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
       setDane(res.data)
     })
