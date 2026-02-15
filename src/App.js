@@ -28,7 +28,7 @@ function App() {
   const [wszystkieDaneBazy , setDane] = useState([])
   const [rozpatrzona , setRozpatrzona] = useState(false)
 
-  const [loader,setLoader] = useState(false)
+  const [loader,setLoader] = useState(true)
 
   const [dodanaReklamacja , setDodana] = useState(false)
 
@@ -47,7 +47,16 @@ function App() {
     .then( res => {
       
         setDane(res.data)
-        console.log(wszystkieDaneBazy)
+        console.log(loader)
+        console.log(res.status)
+        if(res.status ===200){
+          setLoader(false)
+          console.log('false')
+        }else{
+          setLoader(true)
+          console.log('true')
+        }
+        
         
         
        
@@ -242,16 +251,17 @@ function App() {
 
                   
                 <div className='loader'>
-                <div className='loader-items'>
-                    <div className='loader-circle'></div>
-                    <div className='loader-info'>
-                      <h1>LOADING DATABASE</h1>
-                    <p>Please wait a few second...</p>
-                    </div>
+                    <div className='loader-items'>
+                      <div className='loader-circle'></div>
+                      <div className='loader-info'>
+                           <h1>LOADING DATABASE</h1>
+                          <p>Please wait a few second...</p>
+                      </div>
                     
-                </div>
+                    </div>
                
-              </div>
+                  </div>
+                
                 
 
               :  ''
