@@ -250,7 +250,7 @@ textarea{
 }
 
 .druk-container h2{
-  margin:10px auto;
+  margin:10px ;
 }
 
 .druk-podpis{
@@ -293,6 +293,16 @@ textarea{
   border-radius: 50%;
   margin: 10px;
   animation: spin 3s linear infinite;
+}
+
+.dane-product{
+  display: flex;
+  flex-direction: column;
+  align-items: self-start;
+}
+
+.dane-product input{
+  width: 50%;
 }
 
 @keyframes myAnimation {
