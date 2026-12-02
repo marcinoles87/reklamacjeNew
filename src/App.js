@@ -106,6 +106,8 @@ function App() {
 
   const handleUpdate = async () =>{
 
+  console.log('dodaj')
+
   const dataDzis = new Date(); 
   const dzien = dataDzis.getDate();
   const miesiac = dataDzis.getMonth()+1;
