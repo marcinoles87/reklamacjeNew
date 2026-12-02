@@ -115,61 +115,61 @@ function App() {
   const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
   const dataRozpatrzenia = `${dzien+14}-${miesiac}-${rok}`
 
-  // if(emailZglaszajacego !=='' && tel !=='' && kod !==''
-  // ){
+  if(emailZglaszajacego !=='' && tel !=='' && kod !==''
+  ){
 
-  //   console.log('w srodku')
+    console.log('w srodku')
 
-  //   document.querySelector('input').classList.toggle('red')
+    document.querySelector('input').classList.toggle('red')
 
-  // axios.post('https://reklamacje-ol74.onrender.com/reklamacje' , 
-  //       {
-  //       Filia : filia ,
-  //       Podpisał : sprzedawca ,
-  //       OsobaZgłaszajaca : daneZglaszajacego ,
-  //       Email : emailZglaszajacego,
-  //       OpisReklamacji : opis,
-  //       Nazwa : nazwa ,
-  //       Żadanie : zadanie ,
-  //       Kod : kod ,
-  //       Zakup : zakup ,
-  //       DataSporzadzenia : dataSporzadzenia ,
-  //       Paragon : paragon ,
-  //       Telefon : tel ,
-  //       Wyglad : wyglad ,
-  //       Rozpatrzona : rozpatrzona,
-  //       DataRozpatrzenia : dataRozpatrzenia,
-  //       })
-  //       .then( () =>{
-  //       setDodana(true)
+  axios.post('https://reklamacje-ol74.onrender.com/reklamacje' , 
+        {
+        Filia : filia ,
+        Podpisał : sprzedawca ,
+        OsobaZgłaszajaca : daneZglaszajacego ,
+        Email : emailZglaszajacego,
+        OpisReklamacji : opis,
+        Nazwa : nazwa ,
+        Żadanie : zadanie ,
+        Kod : kod ,
+        Zakup : zakup ,
+        DataSporzadzenia : dataSporzadzenia ,
+        Paragon : paragon ,
+        Telefon : tel ,
+        Wyglad : wyglad ,
+        Rozpatrzona : rozpatrzona,
+        DataRozpatrzenia : dataRozpatrzenia,
+        })
+        .then( () =>{
+        setDodana(true)
 
-  //       axios.get('https://reklamacje-ol74.onrender.com')
-  //   .then( res => {
-  //     console.log(res.data)
-  //           setDane(res.data)
-  //   })
-  //   .catch( err => console.log(err)
-  //   )
+        axios.get('https://reklamacje-ol74.onrender.com')
+    .then( res => {
+      console.log(res.data)
+            setDane(res.data)
+    })
+    .catch( err => console.log(err)
+    )
 
 
-  //        alert(`
+         alert(`
       
-  //     Twoje zgłoszenie reklamacyjne zostało wysłane ! mamy 14 dni na rozpatrzenie , prosimy o cierpliwość .
+      Twoje zgłoszenie reklamacyjne zostało wysłane ! mamy 14 dni na rozpatrzenie , prosimy o cierpliwość .
 
-  //     Filia : ${filia}
-  //     Podpisał : ${sprzedawca}
-  //     Osoba zglaszająca : ${daneZglaszajacego}
-  //     Email : ${emailZglaszajacego} / Telefon : ${tel}
-  //     Kod : ${kod}  ${nazwa}
-  //     Opis reklamacji : ${opis}
-  //     Opis oddanego przedmiotu : ${wyglad}
-  //     Żądanie nabywcy : ${zadanie}
-  //     `)
-  //     })
+      Filia : ${filia}
+      Podpisał : ${sprzedawca}
+      Osoba zglaszająca : ${daneZglaszajacego}
+      Email : ${emailZglaszajacego} / Telefon : ${tel}
+      Kod : ${kod}  ${nazwa}
+      Opis reklamacji : ${opis}
+      Opis oddanego przedmiotu : ${wyglad}
+      Żądanie nabywcy : ${zadanie}
+      `)
+      })
 
-  // }else{
-  //   alert('uzupełnij pole EMAIL / TELEFON / KOD PRODUKTU...')
-  // }
+  }else{
+    alert('uzupełnij pole EMAIL / TELEFON / KOD PRODUKTU...')
+  }
 
 }
 
