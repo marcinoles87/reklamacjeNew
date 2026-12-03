@@ -40,7 +40,6 @@ function App() {
 
   useEffect( () => {
 
-    console.log('pierwszy effect')
     
 
     axios.get('https://reklamacje-ol74.onrender.com')
@@ -142,6 +141,8 @@ function App() {
         })
         .then( () =>{
         setDodana(true)
+
+        console.log('dodano')
 
         axios.get('https://reklamacje-ol74.onrender.com')
     .then( res => {
