@@ -119,9 +119,8 @@ function App() {
 
     console.log('w srodku')
 
-    document.querySelector('input').classList.toggle('red')
 
-  axios.post('https://reklamacje-ol74.onrender.com/reklamacje' , 
+  axios.post('http://localhost:8080/reklamacje' , 
         {
         Filia : filia ,
         Podpisał : sprzedawca ,
