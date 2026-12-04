@@ -9,6 +9,8 @@ require("dotenv").config();
 app.use(cors());
 app.use(express.json());
 
+const Port = '8080'
+
 
 const db = mysql.createConnection(
 {
@@ -20,7 +22,7 @@ const db = mysql.createConnection(
 )
 
 
-app.post('/reklamacje' , (req,res) => {
+app.post('/' , (req,res) => {
 
 
     console.log(req.body.DataRozpatrzenia)
@@ -41,10 +43,11 @@ app.post('/reklamacje' , (req,res) => {
     const Rozpatrzona = req.body.Rozpatrzona
     const DataRozpatrzenia = req.body.DataRozpatrzenia
     
+    console.log(Filia)
 
 
-    db.query("INSERT INTO wydarzenia (Filia,Podpisał,OsobaZgłaszajaca,Email,OpisReklamacji,Nazwa,Żadanie,Kod,Zakup,DataSporzadzenia,Paragon,Telefon,Wyglad,numerReklamacji,Rozpatrzona,DataRozpatrzenia) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)" , 
-        [Filia,Podpisał,OsobaZgłaszajaca,Email,OpisReklamacji,Nazwa,Żadanie,Kod,Zakup,DataSporzadzenia,Paragon,Telefon,Wyglad,numerReklamacji,Rozpatrzona,DataRozpatrzenia], 
+    db.query("INSERT INTO wydarzenia (Filia,Podpisał) VALUES (?,?)" , 
+        [Filia,Podpisał], 
         (err , result) => {
             console.log(result);
             if(err) {
@@ -105,6 +108,6 @@ app.get( '/' , (req,res) =>{
 
 
 
-app.listen('https://reklamacje-ol74.onrender.com', () =>{
+app.listen("https://reklamacje-ol74.onrender.com", () =>{
     console.log('nasluchuje na porcie render')
 })
