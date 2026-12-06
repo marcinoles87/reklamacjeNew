@@ -22,7 +22,7 @@ const db = mysql.createConnection(
 )
 
 
-app.post('/reklamacje' , (req,res) => {
+app.post('/' , (req,res) => {
 
 
     console.log(req.body.DataRozpatrzenia)
