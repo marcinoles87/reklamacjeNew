@@ -22,7 +22,7 @@ const db = mysql.createConnection(
 )
 
 
-app.post('/' , (req,res) => {
+app.post('/reklamacje' , (req,res) => {
 
 
     console.log(req.body.DataRozpatrzenia)
@@ -108,6 +108,6 @@ app.get( '/' , (req,res) =>{
 
 
 
-app.listen('https://reklamacje-ol74.onrender.com', () =>{
+app.listen(Port, () =>{
     console.log('nasluchuje na porcie render')
 })
