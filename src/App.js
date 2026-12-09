@@ -120,7 +120,7 @@ function App() {
     console.log('w srodku')
 
 
-  axios.post('http://localhost:8080' , 
+  axios.post('https://reklamacje-ol74.onrender.com/reklamacje' , 
         {
         Filia : filia ,
         Podpisał : sprzedawca ,
