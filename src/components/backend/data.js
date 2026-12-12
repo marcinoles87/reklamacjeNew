@@ -48,8 +48,8 @@ app.post('/reklamacje' , (req,res) => {
     console.log(Filia)
 
 
-    db.query("INSERT INTO wydarzenia (Filia,Podpisał) VALUES (?,?)" , 
-        [Filia,Podpisał], 
+    db.query("INSERT INTO wydarzenia (Filia,Podpisał,OsobaZgłaszajaca,Email,OpisReklamacji,Nazwa) VALUES (?,?,?,?,?,?)" , 
+        [Filia,Podpisał,OsobaZgłaszajaca,Email,OpisReklamacji,Nazwa], 
         (err , result) => {
             console.log(result);
             if(err) {
