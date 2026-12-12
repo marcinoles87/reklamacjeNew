@@ -177,7 +177,7 @@ function App() {
 
     console.log(item)
 
-    axios.delete(`https://reklamacje-ol74.onrender.com/delete/${item}`)
+    axios.delete(`http://localhost:8080/delete/${item}`)
     
     // setDane(wszystkieDaneBazy.filter( (val) =>{
     //   return item !== val.Nazwa
