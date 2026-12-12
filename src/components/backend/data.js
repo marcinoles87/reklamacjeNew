@@ -11,6 +11,8 @@ app.use(express.json());
 
 const Port = '8080'
 
+const port = process.env.PORT || 10000;
+
 
 const db = mysql.createConnection(
 {
@@ -110,6 +112,10 @@ app.get( '/' , (req,res) =>{
 
 
 
-app.listen(Port, () =>{
-    console.log('nasluchuje na porcie render')
-})
+// app.listen(Port, () =>{
+//     console.log('nasluchuje na porcie render')
+// })
+
+app.listen(port, "0.0.0.0", () => {
+  console.log(`Serwer nasłuchuje na porcie ${port}`);
+});
