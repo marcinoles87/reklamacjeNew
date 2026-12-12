@@ -63,8 +63,9 @@
   "scripts": {
   
     
+  "start": "react-scripts start",
 
-   "start": "node server.js",
+   
   
     
   "predeploy": "npm run build",
