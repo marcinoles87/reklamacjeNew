@@ -120,7 +120,7 @@ function App() {
     console.log('w srodku')
 
 
-  axios.post('http://localhost:8080/' , 
+  axios.post('http://localhost:8080/reklamacje' , 
         {
         Filia : filia ,
         Podpisał : sprzedawca ,
