@@ -25,7 +25,7 @@ const db = mysql.createConnection(
 app.post('/reklamacje' , (req,res) => {
 
 
-    console.log(req.body.DataRozpatrzenia)
+    console.log(req.body.Podpisał)
     const Filia = req.body.Filia;
     const Podpisał = req.body.Podpisał;
     const OsobaZgłaszajaca = req.body.OsobaZgłaszajaca;
@@ -51,7 +51,7 @@ app.post('/reklamacje' , (req,res) => {
         (err , result) => {
             console.log(result);
             if(err) {
-                console.log('error dodawania');
+                console.log(err);
             }else{
                 res.send('values insered');
             };
