@@ -129,14 +129,14 @@ function App() {
         OpisReklamacji : opis,
         Nazwa : nazwa ,
         Żadanie : zadanie ,
-        Kod : kod ,
-        Zakup : zakup ,
-        DataSporzadzenia : dataSporzadzenia ,
-        Paragon : paragon ,
-        Telefon : tel ,
-        Wyglad : wyglad ,
-        Rozpatrzona : rozpatrzona,
-        DataRozpatrzenia : dataRozpatrzenia,
+        // Kod : kod ,
+        // Zakup : zakup ,
+        // DataSporzadzenia : dataSporzadzenia ,
+        // Paragon : paragon ,
+        // Telefon : tel ,
+        // Wyglad : wyglad ,
+        // Rozpatrzona : rozpatrzona,
+        // DataRozpatrzenia : dataRozpatrzenia,
         })
         .then( () =>{
         setDodana(true)
@@ -177,7 +177,8 @@ function App() {
 
     console.log(item)
 
-    axios.delete(`http://localhost:8080/delete/${item}`)
+    // axios.delete(`http://localhost:8080/delete/${item}`)
+    axios.delete(`https://reklamacje-ol74.onrender.com/delete/${item}`)
     
     // setDane(wszystkieDaneBazy.filter( (val) =>{
     //   return item !== val.Nazwa
