@@ -36,7 +36,7 @@ app.post('/reklamacje' , (req,res) => {
     const Email = req.body.Email;
     const OpisReklamacji = req.body.OpisReklamacji;
     const Nazwa = req.body.Nazwa;
-    const Żadanie = req.body.Żadanie;
+    const Zadanie = req.body.Zadanie;
     const Kod = req.body.Kod;
     const Zakup = req.body.Zakup;
     const DataSporzadzenia = req.body.DataSporzadzenia;
@@ -50,8 +50,8 @@ app.post('/reklamacje' , (req,res) => {
     console.log(Filia)
 
 
-    db.query("INSERT INTO wydarzenia (Filia,Podpisał,OsobaZgłaszajaca,Email,OpisReklamacji,Nazwa,Żadanie) VALUES (?,?,?,?,?,?,?)" , 
-        [Filia,Podpisał,OsobaZgłaszajaca,Email,OpisReklamacji,Nazwa,Żadanie], 
+    db.query("INSERT INTO wydarzenia (Filia,Podpisał,OsobaZgłaszajaca,Email,OpisReklamacji,Nazwa) VALUES (?,?,?,?,?,?)" , 
+        [Filia,Podpisał,OsobaZgłaszajaca,Email,OpisReklamacji,Nazwa], 
         (err , result) => {
             console.log(result);
             if(err) {

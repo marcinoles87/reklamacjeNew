@@ -120,7 +120,7 @@ function App() {
     console.log('w srodku')
 
 
-  axios.post('https://reklamacje-ol74.onrender.com/reklamacje/' , 
+  axios.post('https://reklamacje-ol74.onrender.com/reklamacje' , 
         {
         Filia : filia ,
         Podpisał : sprzedawca ,
@@ -128,7 +128,7 @@ function App() {
         Email : emailZglaszajacego,
         OpisReklamacji : opis,
         Nazwa : nazwa ,
-        Żadanie : zadanie ,
+        Zadanie : zadanie ,
         // Kod : kod ,
         // Zakup : zakup ,
         // DataSporzadzenia : dataSporzadzenia ,
