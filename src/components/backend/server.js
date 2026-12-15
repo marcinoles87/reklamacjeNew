@@ -9,8 +9,7 @@ require("dotenv").config();
 app.use(cors());
 app.use(express.json());
 
-<<<<<<< HEAD:src/components/backend/server.js
-<<<<<<< HEAD:src/components/backend/server.js
+
 const Port = '8080'
 
 const port = process.env.PORT || 10000;
