@@ -90,13 +90,9 @@ function App() {
 
   const handleRozpatrzona = async (item) =>{
 
-<<<<<<< HEAD
     axios.put(`https://reklamacje-puyw.onrender.com/rozpatrzone/${item}`)
     axios.get('https://reklamacje-puyw.onrender.com')
-=======
-    axios.put(`https://reklamacje-ol74.onrender.com/rozpatrzone/${item}`)
-    axios.get('https://reklamacje-ol74.onrender.com')
->>>>>>> e2837d0 (update)
+
     .then(
       res => {
         setDane(res.data)}
@@ -124,12 +120,9 @@ function App() {
 
     console.log('w srodku')
 
-<<<<<<< HEAD
 
   axios.post('https://reklamacje-puyw.onrender.com/reklamacje' , 
-=======
-     axios.post('https://reklamacje-ol74.onrender.com/reklamacje' , 
->>>>>>> e2837d0 (update)
+
         {
         Filia : filia ,
         Podpisał : sprzedawca ,
@@ -150,11 +143,10 @@ function App() {
         .then( () =>{
         setDodana(true)
 
-<<<<<<< HEAD
         console.log('dodano')
 
         axios.get('https://reklamacje-puyw.onrender.com')
-=======
+
       
     .then( res => {
       console.log(res.data)
@@ -187,24 +179,19 @@ function App() {
 
   const handleDelete = async (item) =>{
 
-<<<<<<< HEAD
     console.log(item)
 
     // axios.delete(`http://localhost:8080/delete/${item}`)
     axios.delete(`https://reklamacje-puyw.onrender.com/delete/${item}`)
-=======
-    axios.delete(`https://reklamacje-ol74.onrender.com/delete/${item}`)
->>>>>>> e2837d0 (update)
+
     
     // setDane(wszystkieDaneBazy.filter( (val) =>{
     //   return item !== val.Nazwa
     // }))
 
-<<<<<<< HEAD
+
     axios.get('https://reklamacje-puyw.onrender.com')
-=======
-    axios.get('https://reklamacje-ol74.onrender.com')
->>>>>>> e2837d0 (update)
+
     .then( res => {
       setDane(res.data)
     })

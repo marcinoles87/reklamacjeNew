@@ -29,7 +29,11 @@
   "cors": "^2.8.5",
   
     
+<<<<<<< HEAD
   "dotenv": "^17.2.4",
+=======
+  "dotenv": "^17.2.3",
+>>>>>>> 0360fcd (add new env)
   
     
   "express": "^5.1.0",
@@ -64,7 +68,11 @@
   
     
   "start": "react-scripts start",
+<<<<<<< HEAD
 
+=======
+  
+>>>>>>> 0360fcd (add new env)
     
   "predeploy": "npm run build",
   

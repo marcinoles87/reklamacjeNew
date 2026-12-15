@@ -9,6 +9,7 @@ require("dotenv").config();
 app.use(cors());
 app.use(express.json());
 
+<<<<<<< HEAD:src/components/backend/server.js
 const Port = '8080'
 
 const port = process.env.PORT || 10000;
@@ -24,6 +25,22 @@ const db = mysql.createConnection(
   
 }
 )
+=======
+require('dotenv').config();
+
+const apiKey = process.env.API_KEY;
+
+
+const db = mysql.createConnection({
+    host: "s31.cyber-folks.pl",
+    user: "v55582726",
+    password: apiKey ,
+    database : "v55582726_viptour"
+})
+>>>>>>> 0360fcd (add new env):src/components/backend/data.js
+
+
+console.log(apiKey)
 
 
 app.post('/reklamacje' , (req,res) => {
