@@ -65,11 +65,7 @@
   
     
   "start": "react-scripts start",
-<<<<<<< HEAD
 
-=======
-  
->>>>>>> 0360fcd (add new env)
     
   "predeploy": "npm run build",
   
