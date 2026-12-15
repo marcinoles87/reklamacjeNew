@@ -25,21 +25,6 @@ const db = mysql.createConnection(
   
 }
 )
-=======
-require('dotenv').config();
-
-const apiKey = process.env.API_KEY;
-
-=======
->>>>>>> 774436b (add new env):src/components/backend/data.js
-
-const db = mysql.createConnection({
-    host: "s31.cyber-folks.pl",
-    user: "v55582726",
-    password: "megapunkt500" ,
-    database : "v55582726_viptour"
-})
->>>>>>> 0360fcd (add new env):src/components/backend/data.js
 
 
 app.post('/reklamacje' , (req,res) => {
@@ -135,3 +120,4 @@ app.get( '/' , (req,res) =>{
 app.listen(`https://reklamacje-puyw.onrender.com`, () => {
   console.log(`Serwer nasłuchuje na porcie ${port}`);
 });
+
