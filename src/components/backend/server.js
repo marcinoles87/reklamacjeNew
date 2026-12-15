@@ -116,6 +116,6 @@ app.get( '/' , (req,res) =>{
 //     console.log('nasluchuje na porcie render')
 // })
 
-app.listen(`https://reklamacje-ol74.onrender.com`, () => {
+app.listen(`https://reklamacje-puyw.onrender.com`, () => {
   console.log(`Serwer nasłuchuje na porcie ${port}`);
 });
