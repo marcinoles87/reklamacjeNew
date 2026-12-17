@@ -27,42 +27,33 @@ function App() {
   const [zadanie, setZadanie] = useState('')
   const [wszystkieDaneBazy , setDane] = useState([])
   const [rozpatrzona , setRozpatrzona] = useState(false)
-  const [dataRozpatrzenia , setDzienRozpatrzenia] = useState('0')
+
+  const [loader,setLoader] = useState(true)
 
   const [dodanaReklamacja , setDodana] = useState(false)
 
   const [filter , setFilter] = useState('');
   const [elementDruku , setElementDruku] = useState([])
-  const [load , setLoad] = useState(false)
+  const [load , setLoad] = useState(true)
 
-  const apiURL = process.env.REACT_APP_API_UR
-console.log(apiURL)
- 
-  useEffect( () => {
 
-  const dataDzis = new Date(); 
-  const dzien = dataDzis.getDate();
-  const miesiac = dataDzis.getMonth()+1;
-  const rok = dataDzis.getFullYear();
-  const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
 
-  if(dzien+14>31 && miesiac <= 12){
-    setDzienRozpatrzenia(`${dzien-14-3}-${miesiac+1}-${rok}` )
-  }else{
-    setDzienRozpatrzenia(`${dzien+14}-${miesiac}-${rok}`)
-  }
-
-  },[])
 
   useEffect( () => {
-
-
-    console.log('pierwszy effect')
-    axios.get('https://reklamacje-ol74.onrender.com')
+    axios.get('http://localhost:8080')
     .then( res => {
-      console.log(res.data)
-      setDane(res.data)
-      setLoad(true)
+      
+        setDane(res.data)
+        console.log(loader)
+        console.log(res.status)
+        if(res.status ===200){
+          setLoader(false)
+          console.log('false')
+        }else{
+          setLoader(true)
+          console.log('true')
+        }
+        
     })
     .catch( err => console.log(err)
     )
@@ -73,76 +64,61 @@ console.log(apiURL)
   console.log(wszystkieDaneBazy)
   const wyselekcjonowaneDane = [...wszystkieDaneBazy];
   const nowa = wyselekcjonowaneDane.filter( item => item.Filia.includes(filter))
-
-  if(nowa.length > 0){
-    setDane(nowa)
-  }else{
-    setDane(wszystkieDaneBazy)
-  }
-  
+  setDane(nowa)
 
 }
 
   const handleShow = () => {
 
-    if(wszystkieDaneBazy.length === 0){
-      setLoad(false)
-    }else(
-         axios.get('https://reklamacje-ol74.onrender.com')
+  
+     axios.get('http://localhost:8080')
     .then( res => {
       console.log(res.data)
             setDane(res.data)
-            setLoad(true)
     })
     .catch( err => console.log(err)
     )
 
-    )
+  
+    
   
   }
 
   const handleRozpatrzona = async (item) =>{
 
-    console.log(item)
-    axios.put(`https://reklamacje-ol74.onrender.com/rozpatrzone/${item}`)
-    axios.get('https://reklamacje-ol74.onrender.com')
-       .then( 
+    axios.put(`http://localhost:8080/rozpatrzone/${item}`)
+    axios.get('http://localhost:8080/')
+
+    .then(
       res => {
         setDane(res.data)}
-        
     ).catch(
       err =>  {
         console.log(err)}
     )
-
-    alert('reklamacja została rozpatrzona')
-
-    window.location.reload();
+    
 
   }
 
   const handleUpdate = async () =>{
 
-   
+  console.log('dodaj')
+
   const dataDzis = new Date(); 
   const dzien = dataDzis.getDate();
   const miesiac = dataDzis.getMonth()+1;
   const rok = dataDzis.getFullYear();
   const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
+  const dataRozpatrzenia = `${dzien+14}-${miesiac}-${rok}`
+
+  if(emailZglaszajacego !=='' && tel !=='' && kod !==''
+  ){
+
+    console.log('w srodku')
 
 
-  if(dzien+14>31 && miesiac <= 12){
-    setDzienRozpatrzenia( `${dzien-14-3}-${miesiac-miesiac+1}-${rok}` )
-  }else{
-    setDzienRozpatrzenia( `${dzien+14}-${miesiac}-${rok}`)
-  }
+  axios.post('http://localhost:8080/reklamacje' , 
 
-  console.log(dataRozpatrzenia)
-
-  if(emailZglaszajacego !=='' && tel !=='' && kod !=='' ){
-
-
-     axios.post('https://reklamacje-ol74.onrender.com/reklamacje' , 
         {
         Filia : filia ,
         Podpisał : sprzedawca ,
@@ -150,7 +126,7 @@ console.log(apiURL)
         Email : emailZglaszajacego,
         OpisReklamacji : opis,
         Nazwa : nazwa ,
-        Żadanie : zadanie ,
+        Zadanie : zadanie ,
         Kod : kod ,
         Zakup : zakup ,
         DataSporzadzenia : dataSporzadzenia ,
@@ -163,7 +139,11 @@ console.log(apiURL)
         .then( () =>{
         setDodana(true)
 
-        axios.get('https://reklamacje-ol74.onrender.com')
+        console.log('dodano')
+
+        axios.get('http://localhost:8080')
+
+      
     .then( res => {
       console.log(res.data)
             setDane(res.data)
@@ -172,7 +152,9 @@ console.log(apiURL)
     )
 
          alert(`
+      
       Twoje zgłoszenie reklamacyjne zostało wysłane ! mamy 14 dni na rozpatrzenie , prosimy o cierpliwość .
+
       Filia : ${filia}
       Podpisał : ${sprzedawca}
       Osoba zglaszająca : ${daneZglaszajacego}
@@ -186,25 +168,25 @@ console.log(apiURL)
 
   }else{
     alert('uzupełnij pole EMAIL / TELEFON / KOD PRODUKTU...')
-
-    const email = document.querySelector('input[type="email"]')
-    const number = document.querySelector('input[type="number"]')
-    const kod = document.querySelector('.kod')
-
-    email.classList.toggle('red-alert')
-    number.classList.toggle('red-alert')
-    kod.classList.toggle('red-alert')
-
-    
-    }
-
+  }
 
 }
 
   const handleDelete = async (item) =>{
 
-    axios.delete(`https://reklamacje-ol74.onrender.com/delete/${item}`)
-    axios.get('https://reklamacje-ol74.onrender.com')
+    console.log(item)
+
+    // axios.delete(`http://localhost:8080/delete/${item}`)
+    axios.delete(`http://localhost:8080/delete/${item}`)
+
+    
+    // setDane(wszystkieDaneBazy.filter( (val) =>{
+    //   return item !== val.Nazwa
+    // }))
+
+
+    axios.get('http://localhost:8080')
+
     .then( res => {
       setDane(res.data)
     })
@@ -213,12 +195,7 @@ console.log(apiURL)
     })
     
     alert(`usunięto reklamacje`)
-
-    window.location.reload();
-
   }
-
-
 
   const handleZamknij = () =>{
     setDodana(false)
@@ -257,9 +234,11 @@ console.log(apiURL)
                 : ''}
                 
                 
-              <button onClick={handleUpdate} >Dodaj zgłoszenie</button>
-              <button onClick={handleShow} >Pokaż zgłoszenia</button>
-
+              <button onClick={handleUpdate}>Dodaj zgłoszenie</button>
+              <button onClick={handleShow}>Pokaż zgłoszenia</button>
+              
+            
+    
 
               <div className='wszystkie-reklamacje-container'>
                 <div className='filter-container'>
@@ -270,23 +249,36 @@ console.log(apiURL)
                   <button onClick={handleFilter}>Znajdz</button>
                 </div>
 
-                {load ? '' :
                 
+
+
+
+                  {loader ? 
+
+                  
                 <div className='loader'>
-
-                  <div className='loader-items'>
-                      <span className='loader-circle'></span>
-                      <h5>Loading database...</h5>
-                      <p className='loader-info' style={{top:'59%'}}>please wait a few second</p>
-                  </div>  
-
+                    <div className='loader-items'>
+                      <div className='loader-circle'></div>
+                      <div className='loader-info'>
+                           <h1>LOADING DATABASE</h1>
+                          <p>Please wait a few second...</p>
+                      </div>
+                    
+                    </div>
+               
                   </div>
-                   }
-
-                {wszystkieDaneBazy.length !==0 ? 
                 
-                <div className='all-item-container'>
-                    {wszystkieDaneBazy.map( (item,index) =>{
+                
+
+              :  ''
+                  }
+
+               <div className='all-item-container'>
+
+                {wszystkieDaneBazy.length > 0 ?
+
+                <>
+                 {wszystkieDaneBazy.map( (item,index) =>{
 
                 
                   return(
@@ -306,13 +298,15 @@ console.log(apiURL)
                         <p>Produkt : <span style={{color:'#00dd90ff',fontWeight:'bold'}}>{item.Kod} / {item.Nazwa} </span></p>
                         <p>Data zakupu : <span style={{color:'#00dd90ff',fontWeight:'bold'}}>{item.Zakup} </span></p>
                         <p>Paragon {item.Paragon}</p>
-                        <p>Żądanie : <span style={{color:'rgba(0, 223, 134, 1)' , fontWeight:'bold'}}>{item.Żadanie}</span> </p>
+                        <p>Żądanie : <span style={{color:'rgba(0, 223, 134, 1)'}}>{item.Żadanie}</span> </p>
                         <p>Opis wady : {item.OpisReklamacji}</p>
                         <p>Stan przedmiotu : {item.Wyglad}</p>
                         <p>Rozpatrzona : {item.Rozpatrzona ? <span style={{fontSize:'20px',color:'#00dd90ff',fontWeight:'bold'}}>TAK</span> : <span style={{color:'red'}}>'NIE'</span> }</p>
+
                       </div>
 
                       <div className='dane-filia'>
+                        {/* <p>Filia : <span style={{color:'#00dd90ff',fontWeight:'bold',fontSize:'20px'}}>{item.Filia}</span></p> */}
                         <p>Data sporządzenia reklamacji: {item.DataSporzadzenia}</p>
                         <p>Należy rozpatrzyć do dnia : <span style={{color:'red'}}>{item.DataRozpatrzenia}</span> </p>
                         <p>Przyjął : {item.Podpisał}</p>
@@ -320,8 +314,8 @@ console.log(apiURL)
 
                         <div className='dane-buttons'>
                           <button onClick={ () => handleDelete(item.Email)}>Usuń</button>
-                          <button onClick={ () => handleRozpatrzona(item.Email)}>Rozpatrzona</button>
-                          <Link style={{width:'150px'}} className='' onClick={ () => handleDrukuj(item)}  to={'/drukuj'}>Drukuj</Link>
+                      <button onClick={ () => handleRozpatrzona(item.Email)}>Rozpatrzona</button>
+                      <button ><Link onClick={ () => handleDrukuj(item)}  to={'/drukuj'}>Drukuj</Link></button>
                         </div>
                        
                      
@@ -331,10 +325,18 @@ console.log(apiURL)
                     </div>
                   )
                 })}
-                  </div>
-                : ""}
 
+                </>
+
+                : ' brak bazy danych'
+                
+                }
               
+                   
+                  </div>
+             
+
+             
                 
               </div>
 
