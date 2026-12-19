@@ -40,7 +40,7 @@ function App() {
 
 
   useEffect( () => {
-    axios.get('http://localhost:8080')
+    axios.get('https://reklamacjenew.onrender.com')
     .then( res => {
       
         setDane(res.data)
@@ -71,7 +71,7 @@ function App() {
   const handleShow = () => {
 
   
-     axios.get('http://localhost:8080')
+     axios.get('https://reklamacjenew.onrender.com')
     .then( res => {
       console.log(res.data)
             setDane(res.data)
@@ -86,8 +86,8 @@ function App() {
 
   const handleRozpatrzona = async (item) =>{
 
-    axios.put(`http://localhost:8080/rozpatrzone/${item}`)
-    axios.get('http://localhost:8080/')
+    axios.put(`https://reklamacjenew.onrender.com/rozpatrzone/${item}`)
+    axios.get('https://reklamacjenew.onrender.com')
 
     .then(
       res => {
@@ -117,7 +117,7 @@ function App() {
     console.log('w srodku')
 
 
-  axios.post('http://localhost:8080/reklamacje' , 
+  axios.post('https://reklamacjenew.onrender.com/reklamacje' , 
 
         {
         Filia : filia ,
@@ -141,7 +141,7 @@ function App() {
 
         console.log('dodano')
 
-        axios.get('http://localhost:8080')
+        axios.get('https://reklamacjenew.onrender.com')
 
       
     .then( res => {
@@ -177,7 +177,7 @@ function App() {
     console.log(item)
 
     // axios.delete(`http://localhost:8080/delete/${item}`)
-    axios.delete(`http://localhost:8080/delete/${item}`)
+    axios.delete(`https://reklamacjenew.onrender.com/delete/${item}`)
 
     
     // setDane(wszystkieDaneBazy.filter( (val) =>{
@@ -185,7 +185,7 @@ function App() {
     // }))
 
 
-    axios.get('http://localhost:8080')
+    axios.get('https://reklamacjenew.onrender.com')
 
     .then( res => {
       setDane(res.data)
@@ -298,7 +298,7 @@ function App() {
                         <p>Produkt : <span style={{color:'#00dd90ff',fontWeight:'bold'}}>{item.Kod} / {item.Nazwa} </span></p>
                         <p>Data zakupu : <span style={{color:'#00dd90ff',fontWeight:'bold'}}>{item.Zakup} </span></p>
                         <p>Paragon {item.Paragon}</p>
-                        <p>Żądanie : <span style={{color:'rgba(0, 223, 134, 1)'}}>{item.Żadanie}</span> </p>
+                        <p>Żądanie : <span style={{color:'rgba(0, 223, 134, 1)'}}>{item.Zadanie}</span> </p>
                         <p>Opis wady : {item.OpisReklamacji}</p>
                         <p>Stan przedmiotu : {item.Wyglad}</p>
                         <p>Rozpatrzona : {item.Rozpatrzona ? <span style={{fontSize:'20px',color:'#00dd90ff',fontWeight:'bold'}}>TAK</span> : <span style={{color:'red'}}>'NIE'</span> }</p>

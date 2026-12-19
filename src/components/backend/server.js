@@ -128,6 +128,6 @@ app.get( '/' , (req,res) =>{
 //     console.log('nasluchuje na porcie render')
 // })
 
-app.listen(Port, () => {
+app.listen(`https://reklamacjenew.onrender.com`, () => {
   console.log(`Serwer nasłuchuje na porcie ${Port}`);
 });
