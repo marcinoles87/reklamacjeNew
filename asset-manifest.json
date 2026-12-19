@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/reklamacjeNew/static/css/main.ccb8c2bb.css",
-    "main.js": "/reklamacjeNew/static/js/main.ed4e32b5.js",
-    "static/media/logoMp.jpg": "/reklamacjeNew/static/media/logoMp.c57305186b440012203e.jpg",
-    "index.html": "/reklamacjeNew/index.html",
-    "main.ccb8c2bb.css.map": "/reklamacjeNew/static/css/main.ccb8c2bb.css.map",
-    "main.ed4e32b5.js.map": "/reklamacjeNew/static/js/main.ed4e32b5.js.map"
+    "main.css": "/reklamacje/static/css/main.f2b69361.css",
+    "main.js": "/reklamacje/static/js/main.8b0f22fb.js",
+    "static/media/logoMp.jpg": "/reklamacje/static/media/logoMp.c57305186b440012203e.jpg",
+    "index.html": "/reklamacje/index.html",
+    "main.f2b69361.css.map": "/reklamacje/static/css/main.f2b69361.css.map",
+    "main.8b0f22fb.js.map": "/reklamacje/static/js/main.8b0f22fb.js.map"
   },
   "entrypoints": [
-    "static/css/main.ccb8c2bb.css",
-    "static/js/main.ed4e32b5.js"
+    "static/css/main.f2b69361.css",
+    "static/js/main.8b0f22fb.js"
   ]
 }
