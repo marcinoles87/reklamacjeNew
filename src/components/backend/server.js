@@ -14,6 +14,20 @@ const Port = '8080'
 
 const port = process.env.PORT || 10000;
 
+// const apiURL = process.env.REACT_APP_API_URL
+// const apiUSER = process.env.REACT_APP_API_USER
+// const apiPASSWORD = process.env.REACT_APP_PASSWORD
+// const apiDATABASE = process.env.REACT_APP_API_DATANASE
+
+
+
+// const db = mysql.createConnection({
+//     host: apiURL,
+//     user: apiUSER,
+//     password: apiPASSWORD,
+//     database : apiDATABASE,
+// })
+
 
 const db = mysql.createConnection(
 {

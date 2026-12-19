@@ -315,7 +315,7 @@ function App() {
                         <div className='dane-buttons'>
                           <button onClick={ () => handleDelete(item.Email)}>Usuń</button>
                       <button onClick={ () => handleRozpatrzona(item.Email)}>Rozpatrzona</button>
-                      <button ><Link onClick={ () => handleDrukuj(item)}  to={'/drukuj'}>Drukuj</Link></button>
+                      <Link onClick={ () => handleDrukuj(item)}  to={'/drukuj'}>Drukuj</Link>
                         </div>
                        
                      

@@ -36,7 +36,7 @@ function Drukuj({item}) {
 
               <h2>Decyzja sprzedawcy</h2>
               <input type="text" placeholder='sposób rozpatrzenia' style={{width: '500px'}}></input>
-              <p>Osoba odpowiedzialna za rozpatrzenie reklamacji : Specjalista ds. Reklamacji i jakości R.Ćw**********</p>
+              <p>Osoba odpowiedzialna za rozpatrzenie reklamacji : Specjalista ds. Reklamacji i jakości ROMAN.Ćw**********</p>
 
               
             </div>
