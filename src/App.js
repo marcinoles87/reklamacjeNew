@@ -109,12 +109,13 @@ function App() {
   let miesiac = dataDzis.getMonth()+1;
   let rok = dataDzis.getFullYear();
   const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
-  const dataRozpatrzenia = `${dzien+14}-${miesiac}-${rok}`
+  let dataRozpatrzenia = `${dzien+14}-${miesiac}-${rok}`
 
   if(dzien+14>31){
     dzien = 3
-    miesiac = miesiac+1
+    miesiac = dataDzis.getMonth(dataDzis.getMonth+2)
 
+    dataRozpatrzenia = `${dzien}-${miesiac}-${rok}`
   }
 
   console.log(dzien)
