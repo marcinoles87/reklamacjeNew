@@ -105,11 +105,20 @@ function App() {
   console.log('dodaj')
 
   const dataDzis = new Date(); 
-  const dzien = dataDzis.getDate();
-  const miesiac = dataDzis.getMonth()+1;
-  const rok = dataDzis.getFullYear();
+  let dzien = dataDzis.getDate();
+  let miesiac = dataDzis.getMonth()+1;
+  let rok = dataDzis.getFullYear();
   const dataSporzadzenia = `${dzien}-${miesiac}-${rok}`
   const dataRozpatrzenia = `${dzien+14}-${miesiac}-${rok}`
+
+  if(dzien+14>31){
+    dzien = 3
+    miesiac = miesiac+1
+
+  }
+
+  console.log(dzien)
+  console.log(miesiac)
 
   if(emailZglaszajacego !=='' && tel !=='' && kod !==''
   ){
