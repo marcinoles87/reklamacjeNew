@@ -113,9 +113,15 @@ function App() {
 
   if(dzien+14>31){
     dzien = 3
-    miesiac = dataDzis.getMonth(dataDzis.getMonth+2)
+    miesiac = dataDzis.getMonth()+2
+
+    if(miesiac>12){
+      miesiac = miesiac-1
+    }
 
     dataRozpatrzenia = `${dzien}-${miesiac}-${rok}`
+
+
   }
 
   console.log(dzien)
