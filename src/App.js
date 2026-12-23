@@ -34,7 +34,6 @@ function App() {
 
   const [filter , setFilter] = useState('');
   const [elementDruku , setElementDruku] = useState([])
-  const [load , setLoad] = useState(true)
 
 
 
@@ -112,11 +111,11 @@ function App() {
   let dataRozpatrzenia = `${dzien+14}-${miesiac}-${rok}`
 
   if(dzien+14>31){
-    dzien = 3
+    dzien = dzien+14-31
     miesiac = dataDzis.getMonth()+2
 
     if(miesiac>12){
-      miesiac = miesiac-1
+      miesiac = 1
     }
 
     dataRozpatrzenia = `${dzien}-${miesiac}-${rok}`
@@ -124,8 +123,7 @@ function App() {
 
   }
 
-  console.log(dzien)
-  console.log(miesiac)
+
 
   if(emailZglaszajacego !=='' && tel !=='' && kod !==''
   ){
