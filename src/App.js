@@ -56,6 +56,7 @@ function App() {
     })
     .catch( err => console.log(err)
     )
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   },[])
 
   const handleFilter = () =>{
@@ -116,6 +117,7 @@ function App() {
 
     if(miesiac>12){
       miesiac = 1
+      rok = rok+1
     }
 
     dataRozpatrzenia = `${dzien}-${miesiac}-${rok}`
