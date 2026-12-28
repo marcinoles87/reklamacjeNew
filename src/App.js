@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useEffect, useState } from 'react';
 import axios from 'axios'
 import './App.css';
@@ -184,6 +185,10 @@ function App() {
 
   }else{
     alert('uzupełnij pole EMAIL / TELEFON / KOD PRODUKTU...')
+
+    if(emailZglaszajacego.length===0){
+      alert('jesli brak EMAIL wpisz w pole Imie i Nazwisko Klienta')
+    }
   }
 
 }
